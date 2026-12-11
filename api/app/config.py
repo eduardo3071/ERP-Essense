@@ -1,8 +1,11 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+# Uso local: lê api/.env, de onde quer que a API seja iniciada.
+# Na hospedagem (Vercel) não há .env: as variáveis vêm do painel.
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
 def _env(*nomes: str, padrao: str = "") -> str:

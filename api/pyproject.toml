@@ -1,0 +1,16 @@
+[project]
+name = "erp-essense-api"
+version = "1.0.0"
+description = "API do ERP Essense (FastAPI): cobranças, repasses, reajustes e relatórios."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.128.*",
+  "uvicorn[standard]>=0.38",
+  "httpx>=0.28",
+  "python-dotenv>=1.1",
+  "pydantic>=2.11",
+]
+
+# Vercel: carrega a API como o módulo app.main (os imports internos são relativos).
+[tool.vercel]
+entrypoint = "app.main:app"
