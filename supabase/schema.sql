@@ -537,3 +537,20 @@ grant usage on schema public to authenticated, service_role;
 grant select, insert, update, delete on all tables in schema public to authenticated;
 grant all on all tables in schema public to service_role;
 grant usage, select on all sequences in schema public to authenticated, service_role;
+
+-- ---------------------------------------------------------------------
+-- Usuários criados antes deste script (o gatilho ainda não existia):
+-- ganham perfil agora. Se ninguém for administrador, o mais antigo vira
+-- administrador ativo; os demais ficam aguardando aprovação na Equipe.
+-- ---------------------------------------------------------------------
+insert into public.profiles (id, nome, email, cargo, ativo)
+select u.id,
+  coalesce(nullif(trim(u.raw_user_meta_data->>'nome'), ''), split_part(u.email, '@', 1)),
+  u.email, 'operacional', false
+from auth.users u
+where not exists (select 1 from public.profiles p where p.id = u.id)
+on conflict (id) do nothing;
+
+update public.profiles set cargo = 'admin', ativo = true
+where id = (select p.id from public.profiles p join auth.users u on u.id = p.id order by u.created_at limit 1)
+  and not exists (select 1 from public.profiles where cargo = 'admin' and ativo);
