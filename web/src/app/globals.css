@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Identidade visual Essense — cores oficiais (Pantone) e fonte PGF Now */
+@theme {
+  --color-verde-900: #0b3d34;
+  --color-verde-800: #123f37;
+  --color-verde-700: #2a5546;
+  --color-verde-500: #3d7a66;
+  --color-verde-100: #e3ece8;
+  --color-verde-50: #f1f5f3;
+  --color-grafite: #343739;
+  --color-cobre: #bf8858;
+  --color-cobre-600: #a86f3f;
+  --color-cobre-100: #f4e9df;
+  --color-nevoa: #e7e7e7;
+  --color-fundo: #f6f5f2;
+
+  --font-sans: var(--font-pgf), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  /* Escala geral do ERP: tudo é medido em rem, então este valor aumenta
+     letras, imagens, logos, campos e espaçamentos juntos (100% = 16px). */
+  font-size: 112.5%;
+}
+
+/* Ícones (lucide) têm tamanho em px: acompanham a escala acima. */
+svg.lucide {
+  zoom: 1.125;
+}
+
+/* Na impressão (faturas, recibos, extratos) volta ao tamanho padrão. */
+@media print {
+  html {
+    font-size: 100%;
+  }
+  svg.lucide {
+    zoom: 1;
+  }
+}
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-grafite);
+  font-family: var(--font-sans);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-black/5 bg-white shadow-[0_1px_2px_rgba(11,61,52,0.04)];
+  }
+  .btn-primario {
+    @apply btn bg-verde-900 text-white hover:bg-verde-700;
+  }
+  .btn-cobre {
+    @apply btn bg-cobre text-white hover:bg-cobre-600;
+  }
+  .btn-secundario {
+    @apply btn border border-black/10 bg-white text-grafite hover:bg-verde-50;
+  }
+  .btn-perigo {
+    @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+  .rotulo {
+    @apply mb-1 block text-xs font-medium tracking-wide text-grafite/70 uppercase;
+  }
+  .campo {
+    @apply w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-grafite outline-none placeholder:text-grafite/40 focus:border-verde-700 focus:ring-2 focus:ring-verde-700/15;
+  }
+  .tabela {
+    @apply w-full text-left text-sm;
+  }
+  .tabela th {
+    @apply border-b border-black/5 px-4 py-3 text-xs font-medium tracking-wide text-grafite/60 uppercase;
+  }
+  .tabela td {
+    @apply border-b border-black/5 px-4 py-3 align-middle;
+  }
+  .tabela tbody tr:hover {
+    @apply bg-verde-50/60;
+  }
+  .link {
+    @apply font-medium text-verde-700 underline-offset-2 hover:underline;
+  }
+}
